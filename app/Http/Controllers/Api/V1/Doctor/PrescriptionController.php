@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Api\V1\Doctor;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class DoctorController extends Controller
+class PrescriptionController extends Controller
 {
-
+    /**
+     * Display a listing of the resource.
+     */
     public function index()
     {
         //

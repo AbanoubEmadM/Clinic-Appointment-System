@@ -17,7 +17,8 @@ class Invoice extends Model
         'status',
         'issue_at',
         'due_date',
-        'notes'
+        'notes',
+        'issued_at'
     ];
     public function appointment(): BelongsTo
     {

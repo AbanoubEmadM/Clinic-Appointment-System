@@ -1,8 +1,8 @@
 <?php
 use App\Http\Controllers\Api\V1\Patient\AppointmentController;
 use App\Http\Controllers\Api\V1\Patient\VisitController;
-use App\Http\Controllers\Api\V1\Patient\InvoiceController;
 use App\Http\Controllers\Api\V1\Patient\ReviewController;
+use App\Http\Controllers\Api\V1\Patient\InvoiceController;
 
 Route::middleware(['auth:sanctum', 'role:patient'])
     ->prefix('patient')
