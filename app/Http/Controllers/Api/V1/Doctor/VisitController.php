@@ -3,11 +3,12 @@
 namespace App\Http\Controllers\Api\V1\Doctor;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreVisitRequest;
+use App\Http\Requests\Doctor\StoreVisitRequest;
+use App\Http\Requests\Doctor\UpdateVisitRequest;
+use App\Http\Resources\VisitDetailsResource;
 use App\Models\Appointment;
 use App\Models\Visit;
 use App\Services\VisitService;
-use Illuminate\Http\Request;
 
 class VisitController extends Controller
 {
@@ -27,7 +28,7 @@ class VisitController extends Controller
             ->with(['appointment.patient.user', 'prescriptions'])
             ->latest()
             ->paginate();
-        return response()->json(['data' => $visits]);
+        return response()->json(['data' => VisitDetailsResource::collection($visits)]);
     }
 
     /**
@@ -36,7 +37,7 @@ class VisitController extends Controller
     public function store(StoreVisitRequest $request, Appointment $appointment)
     {
         $visit = $this->visitService->store($appointment, $request->validated());
-        return response()->json($visit);
+        return response()->json(['data' => new VisitDetailsResource($visit)]);
     }
 
     /**
@@ -45,21 +46,22 @@ class VisitController extends Controller
     public function show(Visit $visit)
     {
         $visit->load(['appointment.patient.user', 'prescriptions']);
+        return response()->json(['data' => new VisitDetailsResource($visit)]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateVisitRequest $request, Visit $visit)
     {
-        //
-    }
+        $visit = $this->visitService->update(
+            $visit,
+            $request->validated()
+        );
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return response()->json([
+            'message' => 'Visit updated successfully.',
+            'data' => new VisitDetailsResource($visit),
+        ]);
     }
 }

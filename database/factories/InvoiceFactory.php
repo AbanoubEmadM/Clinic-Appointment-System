@@ -20,7 +20,7 @@ class InvoiceFactory extends Factory
     {
         return [
             'appointment_id' => Appointment::factory(),
-            'amount' => fake()->randomFloat(2, 10, 100),
+            'total_amount' => fake()->randomFloat(2, 10, 100),
             'status' => fake()->randomElement(['paid', 'unpaid', 'partial']),
             'issued_at' => fake()->dateTime(),
             'due_date' => fake()->dateTime(),

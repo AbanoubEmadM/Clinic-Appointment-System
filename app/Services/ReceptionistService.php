@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Http\Requests\UpdateReceptionistRequest;
 use App\Models\Receptionist;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;

@@ -69,4 +69,36 @@ class VisitService
             ]);
         });
     }
+    public function update(Visit $visit, array $data): Visit
+    {
+        return DB::transaction(function () use ($visit, $data) {
+
+            // Make sure the visit belongs to the authenticated doctor
+            if ($visit->appointment->doctor_id !== auth()->user()->doctor->id) {
+                abort(403, 'Unauthorized.');
+            }
+
+            // Update visit
+            $visit->update([
+                'diagnosis'      => $data['diagnosis'],
+                'treatment_plan' => $data['treatment_plan'],
+                'attachment_url' => $data['attachment_url'] ?? null,
+                'finalized_at'   => $data['finalized_at'] ?? null,
+            ]);
+
+            // Remove old prescriptions
+            $visit->prescriptions()->delete();
+
+            // Create new prescriptions
+            foreach ($data['prescriptions'] as $prescription) {
+                $visit->prescriptions()->create($prescription);
+            }
+
+            return $visit->load([
+                'appointment.patient.user',
+                'appointment.doctor.user',
+                'prescriptions',
+            ]);
+        });
+    }
 }

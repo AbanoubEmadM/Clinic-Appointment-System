@@ -3,9 +3,8 @@
 namespace App\Http\Controllers\Api\V1\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreReceptionistRequest;
-use App\Http\Requests\UpdateReceptionistRequest;
-use App\Models\Doctor;
+use App\Http\Requests\Admin\StoreReceptionistRequest;
+use App\Http\Requests\Admin\UpdateReceptionistRequest;
 use App\Models\Receptionist;
 use App\Services\ReceptionistService;
 

@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Patient;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class StorePatientRequest extends FormRequest
+class UpdatePatientRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -30,11 +30,11 @@ class StorePatientRequest extends FormRequest
             'email' => [
                 'required',
                 'email',
-                Rule::unique('users'),
+                Rule::unique('users')->ignore($this->route('patient')->user_id),
             ],
             'phone_number' => [
                 'required',
-                Rule::unique('users'),
+                Rule::unique('users')->ignore($this->route('patient')->user_id),
             ],
             'is_active' => ['required', 'boolean'],
             'password' => ['required', 'string', 'min:8'],
@@ -47,7 +47,6 @@ class StorePatientRequest extends FormRequest
             'allergies' => ['required', 'string', 'max:255'],
             'chronic_conditions' => ['required', 'string', 'max:255'],
             'emergency_contact' => ['required', 'string', 'max:255'],
-
         ];
     }
 }

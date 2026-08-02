@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Patient;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreReviewRequest extends FormRequest
+class StoreAppointmentRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -23,11 +23,8 @@ class StoreReviewRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'doctor_id' => 'required|exists:doctors,id',
-            'patient_id' => 'required|exists:patients,id',
-            'appointment_id' => 'required|exists:appointments,id',
-            'rating' => 'required|numeric|min:1|max:5',
-            'comment' => 'required|string|min:3|max:500',
+            'doctor_id' => ['required', 'exists:doctors,id'],
+            'scheduled_at' => ['required', 'date'],
+            'chief_complaint' => ['nullable', 'string'],
         ];
-    }
-}
+    }}

@@ -21,7 +21,9 @@ class PaymentFactory extends Factory
         return [
             'invoice_id' => Invoice::factory(),
             'amount' => fake()->randomFloat(2, 10, 100),
-            'method' => fake()->randomElement(['Instapay', 'Vodafone Cash', 'Visa', 'Cash']),
+            'payment_method' => fake()->randomElement(['Instapay', 'Vodafone Cash', 'Visa', 'Cash']),
+            'transaction_reference' => fake()->randomNumber(),
+            'notes' => $this->faker->text(),
             'paid_at' => fake()->dateTime(),
         ];
     }

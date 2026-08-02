@@ -15,8 +15,10 @@ return new class extends Migration
             $table->id();
             $table->foreignId('invoice_id')->constrained()->cascadeOnDelete();
             $table->decimal('amount', 10, 2);
-            $table->enum('method', ['Instapay', 'Vodafone Cash', 'Visa', 'Cash'])->default('cash');
+            $table->enum('payment_method', ['Instapay', 'Vodafone Cash', 'Visa', 'Cash'])->default('cash');
             $table->timestamp('paid_at');
+            $table->string('transaction_reference');
+            $table->text('notes')->nullable();
             $table->timestamps();
         });
     }

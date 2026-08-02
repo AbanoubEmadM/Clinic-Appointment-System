@@ -3,12 +3,11 @@
 namespace App\Http\Controllers\Api\V1\Patient;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreReviewRequest;
-use App\Http\Requests\UpdateReviewRequest;
+use App\Http\Requests\Patient\StoreReviewRequest;
+use App\Http\Requests\Patient\UpdateReviewRequest;
 use App\Http\Resources\ReviewResource;
 use App\Models\DoctorReview;
 use App\Services\ReviewService;
-use Illuminate\Http\Request;
 
 class ReviewController extends Controller
 {

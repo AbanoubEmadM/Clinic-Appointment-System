@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('invoices', function (Blueprint $table) {
             $table->id();
             $table->foreignId('appointment_id')->constrained()->cascadeOnDelete();
-            $table->decimal('amount', 10, 2);
+            $table->decimal('total_amount', 10, 2);
             $table->enum('status', ['paid', 'unpaid', 'partial'])->default('unpaid');
             $table->timestamp('issued_at');
             $table->date('due_date')->nullable();

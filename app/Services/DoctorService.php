@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Http\Requests\UpdateDoctorRequest;
 use App\Models\Doctor;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
