@@ -6,7 +6,7 @@ use App\Http\Controllers\Api\V1\Doctor\ReviewController;
 Route::middleware(['auth:sanctum', 'role:doctor'])
     ->prefix('doctor')
     ->group(function () {
-        Route::resource('appointments', AppointmentController::class)    ->names('patient.appointments');
+        Route::resource('appointments', AppointmentController::class)    ->names('doctor.appointments');
 
         Route::resource('visits', VisitController::class)->except(['destroy']);
         Route::get('reviews', [ReviewController::class, 'index'])->name('reviews.index');
