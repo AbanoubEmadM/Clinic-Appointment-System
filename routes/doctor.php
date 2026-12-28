@@ -8,7 +8,7 @@ Route::middleware(['auth:sanctum', 'role:doctor'])
     ->group(function () {
         Route::resource('appointments', AppointmentController::class)    ->names('doctor.appointments');
 
-        Route::resource('visits', VisitController::class)->names('doctor.visits');->except(['destroy']);
+        Route::resource('visits', VisitController::class)->names('doctor.visits')->except(['destroy']);
         Route::get('reviews', [ReviewController::class, 'index'])->name('reviews.index');
         Route::post('appointments/{appointment}/visits', [VisitController::class, 'store'])
             ->name('appointments.visits.store');
