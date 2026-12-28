@@ -9,7 +9,7 @@ Route::middleware(['auth:sanctum', 'role:patient'])
     ->group(function () {
 Route::apiResource('appointments', AppointmentController::class)
     ->names('patient.appointments');
-    Route::apiResource('visits', VisitController::class);
+    Route::apiResource('visits', VisitController::class)->names('doctor.visits');
     Route::apiResource('payments', InvoiceController::class);
     Route::apiResource('reviews', ReviewController::class);
 
