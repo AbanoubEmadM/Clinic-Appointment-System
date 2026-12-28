@@ -5,7 +5,8 @@ use App\Http\Controllers\Api\V1\Receptionist\PaymentController;
 Route::middleware(['auth:sanctum', 'role:receptionist'])
     ->prefix('receptionist')
     ->group(function () {
-        Route::apiResource('appointments', AppointmentController::class)->name('receptionist.appointments.index');
+        Route::apiResource('appointments', AppointmentController::class)    ->names('patient.appointments');
+
 
         Route::patch(
             'appointments/{appointment}/confirm',
