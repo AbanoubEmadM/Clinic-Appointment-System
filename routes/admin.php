@@ -17,15 +17,18 @@ Route::middleware(['auth:sanctum', 'role:admin'])
 
         Route::apiResource('patients', PatientController::class);
 
-        Route::patch('patients/{patient}/status', [PatientController::class, 'updateStatus']);
+        Route::patch('patients/{patient}/status', [PatientController::class, 'updateStatus'])
+            ->name('patients.status');
 
         Route::apiResource('doctors', DoctorController::class);
 
-        Route::patch('doctors/{doctor}/status', [DoctorController::class, 'updateStatus']);
+        Route::patch('doctors/{doctor}/status', [DoctorController::class, 'updateStatus'])
+            ->name('doctors.status');
 
         Route::apiResource('receptionists', ReceptionistController::class);
 
-        Route::patch('receptionists/{receptionist}/status', [ReceptionistController::class, 'updateStatus']);
+        Route::patch('receptionists/{receptionist}/status', [ReceptionistController::class, 'updateStatus'])
+            ->name('receptionists.status');
 
         Route::apiResource('reviews', DoctorReviewController::class)
             ->except(['store', 'update']);

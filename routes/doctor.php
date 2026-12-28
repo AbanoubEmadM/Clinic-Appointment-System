@@ -5,10 +5,11 @@ use App\Http\Controllers\Api\V1\Doctor\ReviewController;
 
 Route::middleware(['auth:sanctum', 'role:doctor'])
     ->prefix('doctor')
+    ->as('doctor.')
     ->group(function () {
-        Route::resource('appointments', AppointmentController::class)    ->names('doctor.appointments');
+        Route::apiResource('appointments', AppointmentController::class);
 
-        Route::resource('visits', VisitController::class)->names('doctor.visits')->except(['destroy']);
+        Route::apiResource('visits', VisitController::class)->except(['destroy']);
         Route::get('reviews', [ReviewController::class, 'index'])->name('reviews.index');
         Route::post('appointments/{appointment}/visits', [VisitController::class, 'store'])
             ->name('appointments.visits.store');
